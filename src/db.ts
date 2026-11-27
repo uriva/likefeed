@@ -9,6 +9,7 @@ const getDb = () => {
     _db = init({
       appId: Deno.env.get("INSTANT_APP_ID")!,
       adminToken: Deno.env.get("INSTANT_ADMIN_TOKEN")!,
+      apiURI: "https://api.instantdb.uriv.me",
       schema,
     });
   }

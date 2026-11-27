@@ -10,8 +10,8 @@
     "deploy": "deno task build:web && npx wrangler deploy",
     "start": "deno run --allow-net --allow-env --allow-read src/main.ts",
     "check": "deno check src/main.ts",
-    "push-schema": "npx instant-cli push schema --yes",
-    "push-perms": "npx instant-cli push perms --yes"
+    "push-schema": "INSTANT_CLI_API_URI=https://api.instantdb.uriv.me npx instant-cli push schema --yes",
+    "push-perms": "INSTANT_CLI_API_URI=https://api.instantdb.uriv.me npx instant-cli push perms --yes"
   },
   "imports": {
     "gamla": "jsr:@uri/gamla",

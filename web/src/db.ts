@@ -11,6 +11,8 @@ const INSTANT_APP_ID: string = envAppId ||
 
 const db = init({
   appId: INSTANT_APP_ID,
+  apiURI: "https://api.instantdb.uriv.me",
+  websocketURI: "wss://api.instantdb.uriv.me/runtime/session",
   schema,
   devtool: false,
 });
