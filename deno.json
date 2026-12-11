@@ -14,7 +14,7 @@
     "push-perms": "INSTANT_CLI_API_URI=https://api.instantdb.uriv.me npx instant-cli push perms --yes"
   },
   "imports": {
-    "gamla": "jsr:@uri/gamla",
+    "gamla": "jsr:@uri/gamla@0.0.18",
     "@instantdb/admin": "npm:@instantdb/admin@1.0.65",
     "@instantdb/react": "npm:@instantdb/react@1.0.65",
     "@instantdb/core": "npm:@instantdb/core@1.0.65",
