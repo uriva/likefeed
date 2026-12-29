@@ -1,6 +1,11 @@
 import type { InstantRules } from "@instantdb/admin";
 
 const rules = {
+  $default: {
+    allow: {
+      $default: "false",
+    },
+  },
   attrs: {
     allow: {
       $default: "false",
@@ -8,27 +13,32 @@ const rules = {
   },
   items: {
     allow: {
+      $default: "false",
       view: "true",
     },
   },
   reactions: {
     allow: {
+      $default: "false",
       view: "true",
     },
   },
   comments: {
     allow: {
+      $default: "false",
       view: "true",
     },
   },
   itemLinks: {
     allow: {
+      $default: "false",
       view: "true",
     },
   },
   apiKeys: {
     allow: {
-      view: "auth.id in data.ref('user.id')",
+      $default: "false",
+      view: "auth.id != null && auth.id in data.ref('user.id')",
     },
   },
 } satisfies InstantRules;

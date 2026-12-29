@@ -1,18 +1,40 @@
 import { db, id } from "../db.ts";
 import type { ApiResponse, CreateReactionInput } from "../types.ts";
 
+const assertSafeHttpUrl = (rawUrl: string): string => {
+  let parsed: URL;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    throw {
+      status: 400,
+      error: "Invalid URL",
+      code: "INVALID_INPUT",
+    };
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    throw {
+      status: 400,
+      error: "Invalid URL: only http and https URLs are allowed",
+      code: "INVALID_INPUT",
+    };
+  }
+  return rawUrl;
+};
+
 const getOrCreateItem = async (
   url: string,
   title?: string,
 ): Promise<string> => {
+  const safeUrl = assertSafeHttpUrl(url);
   const { items } = await db.query({
-    items: { $: { where: { url } } },
+    items: { $: { where: { url: safeUrl } } },
   });
   if (items[0]) return items[0].id;
   const itemId = id();
   await db.transact([
     db.tx.items[itemId]!.update({
-      url,
+      url: safeUrl,
       title: title ?? "",
       createdAt: Date.now(),
     }),

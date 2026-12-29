@@ -10,6 +10,18 @@ const apiHeaders = (userToken: string) => ({
   Authorization: `Bearer ${userToken}`,
 });
 
+const safeHttpUrl = (raw?: string): string | undefined => {
+  if (!raw) return undefined;
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === "http:" || parsed.protocol === "https:"
+      ? raw
+      : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 const Card = ({
   title,
   children,
@@ -364,7 +376,7 @@ const ReactionsList = ({ userId }: { userId: string }) => {
                   </span>
                   <div class="flex-1 min-w-0">
                     <a
-                      href={r.item?.url}
+                      href={safeHttpUrl(r.item?.url)}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="text-sm text-blue-400 hover:text-blue-300 truncate block"
@@ -421,7 +433,7 @@ const CommentsList = ({ userId }: { userId: string }) => {
                   class="p-3 bg-slate-900 rounded-lg border border-slate-700"
                 >
                   <a
-                    href={c.item?.url}
+                    href={safeHttpUrl(c.item?.url)}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="text-xs text-blue-400 hover:text-blue-300 truncate block mb-1"

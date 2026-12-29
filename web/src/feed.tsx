@@ -35,6 +35,18 @@ const KindBadge = ({ kind }: { kind: string }) => {
   );
 };
 
+const safeHttpUrl = (raw?: string): string | undefined => {
+  if (!raw) return undefined;
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === "http:" || parsed.protocol === "https:"
+      ? raw
+      : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 const FeedItem = ({ entry }: { entry: FeedEntry }) => (
   <div class="p-4 bg-slate-900 rounded-lg border border-slate-700">
     <div class="flex items-center gap-2 mb-2">
@@ -44,7 +56,7 @@ const FeedItem = ({ entry }: { entry: FeedEntry }) => (
       </span>
     </div>
     <a
-      href={entry.url}
+      href={safeHttpUrl(entry.url)}
       target="_blank"
       rel="noopener noreferrer"
       class="text-sm text-blue-400 hover:text-blue-300 block mb-1"
